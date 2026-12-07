@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto grid w-full max-w-5xl flex-1 place-items-center px-4 py-10 sm:px-8"
+          className="mx-auto grid w-full max-w-7xl flex-1 place-items-center px-4 py-10 sm:px-6 lg:px-8"
         >
           {children}
         </main>

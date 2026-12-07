@@ -40,13 +40,22 @@ export default function Hero({ children }: { children?: ReactNode }) {
             </li>
           ))}
         </ul>
-        <Link
-          href="/about/"
-          prefetch={false}
-          className="mt-7 inline-flex min-h-11 items-center rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-surface hover:underline"
-        >
-          About me
-        </Link>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link
+            href="/projects/"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background hover:underline"
+          >
+            Explore my work
+          </Link>
+          <Link
+            href="/about/"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-surface hover:underline"
+          >
+            About me
+          </Link>
+        </div>
       </div>
       {children}
     </section>

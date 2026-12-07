@@ -1,4 +1,3 @@
-import Link from "next/link";
 import PrimaryNav from "./PrimaryNav";
 
 export default function Header() {
@@ -10,17 +9,7 @@ export default function Header() {
       >
         Skip to content
       </a>
-      <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center rounded-md font-mono font-semibold text-foreground hover:underline"
-        >
-          <span aria-hidden="true" className="mr-2 text-accent">&gt;</span>
-          RootByYash
-          <span aria-hidden="true" className="text-accent">_</span>
-        </Link>
-        <PrimaryNav />
-      </div>
+      <PrimaryNav />
     </header>
   );
 }

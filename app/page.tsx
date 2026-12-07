@@ -1,17 +1,23 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#080C12] flex flex-col items-center justify-center">
-      <h1 className="text-5xl font-bold text-[#0095FF]">
+    <div className="text-center">
+      <h1 className="text-4xl font-bold tracking-tight text-accent sm:text-5xl">
         RootByYash
       </h1>
 
-      <p className="mt-4 text-lg text-gray-400">
+      <p className="mt-4 text-lg text-muted">
         Cybersecurity Portfolio
       </p>
 
-      <p className="mt-8 font-mono text-blue-400">
+      <p className="mt-8 font-mono text-sm text-success">
         System initialized successfully_
       </p>
-    </main>
+    </div>
   );
 }

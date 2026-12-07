@@ -20,7 +20,17 @@ npm run typecheck
 npm run build
 ```
 
-The production build generates `out/index.html`, `out/404.html`, and their assets. GitHub Actions publishes the contents of `out/` to GitHub Pages.
+The production build generates `out/index.html`, `out/about/index.html`, `out/404.html`, and their assets. GitHub Actions publishes the contents of `out/` to GitHub Pages.
+
+## Update portfolio content
+
+Edit `content/profile.ts` to update the profile, biography, approach, and learning journey. The homepage also reads the name, role, and simulated terminal username from this file.
+
+Edit the titles and descriptions in `content/skills.ts` to update the technical-interest cards. Use verified public information and describe learning areas accurately. Run the validation commands above and preview `/about/` after editing.
+
+### Static-export prefetch workaround
+
+The primary navigation and homepage About links use `prefetch={false}`. The Next.js static export attempted to prefetch an About route segment that was absent from `out/`. Direct visits and link navigation still work. Revisit the workaround in RB-012 and verify background requests against the production export before re-enabling prefetch.
 
 ## Preview the static export
 

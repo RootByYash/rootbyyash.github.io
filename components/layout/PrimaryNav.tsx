@@ -11,7 +11,7 @@ type NavigationItem = {
 
 const navigationItems: NavigationItem[] = [
   { label: "Home", href: "/" },
-  { label: "About" },
+  { label: "About", href: "/about/" },
   { label: "Projects" },
   { label: "Writeups" },
   { label: "Journal" },
@@ -66,6 +66,7 @@ export default function PrimaryNav() {
             {href ? (
               <Link
                 href={href}
+                prefetch={href === "/about/" ? false : undefined}
                 aria-current={pathname === (href.replace(/\/$/, "") || "/") ? "page" : undefined}
                 onNavigate={() => {
                   if (!isOpen) return;

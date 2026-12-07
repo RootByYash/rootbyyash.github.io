@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { profile } from "@/content/profile";
 
 const focusAreas = ["Linux", "Networking", "Web Security", "Penetration Testing"];
 
@@ -16,10 +18,10 @@ export default function Hero({ children }: { children?: ReactNode }) {
           id="hero-title"
           className="mt-5 text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl"
         >
-          Hi, I&apos;m Yash Pagar.
+          {`Hi, I'm ${profile.name}.`}
         </h1>
         <p className="mt-3 text-xl leading-tight font-semibold text-accent sm:text-2xl lg:text-3xl">
-          Cybersecurity Enthusiast.
+          {profile.role}.
         </p>
         <p className="mt-6 max-w-prose text-base text-muted sm:text-lg">
           Computer Engineering student exploring ethical hacking, penetration
@@ -38,6 +40,13 @@ export default function Hero({ children }: { children?: ReactNode }) {
             </li>
           ))}
         </ul>
+        <Link
+          href="/about/"
+          prefetch={false}
+          className="mt-7 inline-flex min-h-11 items-center rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-surface hover:underline"
+        >
+          About me
+        </Link>
       </div>
       {children}
     </section>

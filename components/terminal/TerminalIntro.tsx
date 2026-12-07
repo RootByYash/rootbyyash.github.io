@@ -1,5 +1,7 @@
+import { profile } from "@/content/profile";
+
 const transcript = [
-  { command: "whoami", output: ["yash_pagar"] },
+  { command: "whoami", output: [profile.terminalUsername] },
   {
     command: "cat focus.txt",
     output: [

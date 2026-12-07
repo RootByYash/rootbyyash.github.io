@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Header from "@/components/layout/Header";
 import "./globals.css";
 
 const siteName = "RootByYash";
@@ -18,8 +19,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>
-        <main className="mx-auto grid min-h-dvh w-full max-w-5xl place-items-center px-4 py-10 sm:px-8">
+      <body className="flex min-h-dvh flex-col">
+        <Header />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto grid w-full max-w-5xl flex-1 place-items-center px-4 py-10 sm:px-8"
+        >
           {children}
         </main>
       </body>

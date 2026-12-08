@@ -40,3 +40,9 @@
     }
   }
 }
+
+@keyframes terminal-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}

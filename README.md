@@ -12,6 +12,12 @@ npm run dev
 
 Open `http://localhost:3000`. Visit a missing route to see the branded 404 page.
 
+### Preview from another device
+
+For a trusted local network, set `ROOTBYYASH_DEV_HOSTNAME` in your ignored `.env.local` to the exact hostname or IPv4 address you use in the browser. Omit the scheme and port. Restart the dev server after adding the value. Leave it unset when using localhost.
+
+RB-BUG-002 was reproduced when Next.js rejected development requests from the network preview hostname. The page showed the server-rendered header, but the menu did not respond. The exact-host setting allows development requests from that address. GitHub Pages serves the static export and does not use this setting.
+
 ## Validate and build
 
 ```sh
@@ -20,7 +26,7 @@ npm run typecheck
 npm run build
 ```
 
-The production build generates the Home, About, Projects, and 404 static HTML files and their assets. GitHub Actions publishes the contents of `out/` to GitHub Pages.
+The production build generates Home, About, Projects, Writeups, and the branded 404. Each approved write-up also gets its own static HTML page. GitHub Actions publishes `out/` to GitHub Pages.
 
 ## Update portfolio content
 
@@ -46,7 +52,55 @@ Optional links must be absolute HTTPS URLs without embedded credentials. Cards o
 
 ### Static-export prefetch workaround
 
-The About and Projects links in the primary navigation and homepage use `prefetch={false}`. The Next.js static export attempted to prefetch an About route segment that was absent from `out/`. Direct visits and link navigation still work. Revisit the workaround in RB-012 and verify background requests against the production export before re-enabling prefetch.
+About, Projects, and Writeups links use `prefetch={false}` where they target static exports that could otherwise request a missing route segment. Direct visits and link navigation still work. Revisit the workaround in RB-012 and verify background requests against the production export before re-enabling prefetch.
+
+## Publish a write-up
+
+Create a matching pair under `content/writeups/`, such as `article-slug.json` and `article-slug.md`. JSON metadata is separate from the Markdown body and uses the built-in JSON parser. The required fields are `slug`, `title`, `description`, `platform`, `difficulty`, `category`, `date`, `tags`, and `draft`. Use a unique lowercase slug, an actual calendar date in `YYYY-MM-DD` format, and one of Easy, Medium, Hard, or Insane. Use an array of distinct strings for tags.
+
+**Example metadata template** (documentation only):
+
+```json
+{
+  "slug": "article-slug",
+  "title": "Replace with the approved title",
+  "description": "Replace with the approved summary",
+  "platform": "Replace with the platform",
+  "difficulty": "Easy",
+  "category": "Replace with the category",
+  "date": "2026-01-01",
+  "tags": [],
+  "draft": true
+}
+```
+
+**Markdown template** (documentation only):
+
+```markdown
+## Overview
+
+Summarize the authorized lab scope and what you learned.
+
+## Observations
+
+Describe relevant observations. Use a fenced code block for excerpts.
+
+## Lessons learned
+
+Summarize the takeaway.
+
+## References
+
+Add approved HTTPS reference links.
+```
+
+The page supplies the H1. Use Markdown H2 and H3 for sections and subsections in the table of contents. Raw HTML is discarded. Fenced code is shown as plain text with a language label and a copy control. References can use credential-free HTTPS URLs.
+
+Optional metadata includes `cover` and `images`. A cover is one image descriptor and `images` is an array of descriptors for inline screenshots. Each descriptor needs `src`, meaningful `alt`, and intrinsic pixel `width` and `height`. Place raster files under `public/writeups/<slug>/` and use their exact site paths, such as `/writeups/article-slug/overview.png`, in the descriptors and Markdown image references. Supply meaningful alt text in the Markdown image too.
+
+Keep `draft: true` until the project owner explicitly approves publication and the platform's rules allow it. Review active-challenge and restricted-solution policies before changing the flag. Draft metadata and article bodies are excluded from the export, but anything committed to the public repository remains public. Files under `public/` are copied into the site regardless of article draft status. Keep private drafts and sensitive screenshots outside the checkout.
+
+Run the validation commands above and serve `out/` to preview `/writeups/` and each published article. The optional catch-all route generates the actual listing even when no articles are published. Missing slugs use the host's branded 404.
 
 ## Navigation regression checks
 
@@ -60,6 +114,25 @@ For each new route, run these checks at 320px, 390px, and 767px. Confirm desktop
 - Check keyboard focus, skip-to-content, horizontal overflow, and the browser console on both mobile and desktop.
 
 ## Preview the static export
+
+### Local demonstration content
+
+The normal site builds with `npm run build` and exports to `out/`. Keep its content collections empty until verified entries are approved.
+
+To review fictional entries locally, run:
+
+```sh
+npm run preview:build
+npm run preview:serve
+```
+
+Open `http://127.0.0.1:4174/`. The preview server binds only to this computer and the site displays a **Local preview** banner. Stop the server with Ctrl+C to end the preview. For regular development, use `npm run dev`. To verify a deployable export, use `npm run build` and serve `out/` as described below.
+
+Keep local fixture files in the ignored `.local-preview/fixtures/` directory. Use `content/` inside it for replacement collections and article pairs, and `public/` inside it for mock assets. Those paths mirror the project layout. This same overlay can hold local Journal fixtures later. The preview command copies project sources and overlays the fixtures in a temporary workspace. The successful export is kept in `.local-preview/site/`. Temporary sources and assets are cleaned up after either a successful or failed build, and a failed build keeps the last successful preview.
+
+Preview builds are blocked in CI. Normal builds and GitHub Actions read the real content and `public/` directories, so fictional entries and mock images never need to be staged there. Keep the preview directory out of Git.
+
+### Standard static export
 
 With Python 3 installed, serve the exported files locally after a build.
 

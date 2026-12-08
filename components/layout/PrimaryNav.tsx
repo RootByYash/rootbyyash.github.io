@@ -13,7 +13,7 @@ const navigationItems: NavigationItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
   { label: "Projects", href: "/projects/" },
-  { label: "Writeups" },
+  { label: "Writeups", href: "/writeups/" },
   { label: "Journal" },
 ];
 
@@ -87,13 +87,15 @@ export default function PrimaryNav() {
                 <Link
                   href={href}
                   prefetch={href === "/" ? undefined : false}
-                  aria-current={pathname === (href.replace(/\/$/, "") || "/") ? "page" : undefined}
+                  aria-current={pathname === (href.replace(/\/$/, "") || "/")
+                    ? "page"
+                    : href === "/writeups/" && pathname.startsWith("/writeups/") ? "location" : undefined}
                   onClick={() => setOpenPath(null)}
                   onNavigate={() => {
                     if (!isOpen) return;
                     document.getElementById("main-content")?.focus();
                   }}
-                  className="flex min-h-11 items-center rounded-md px-3 text-foreground hover:bg-background hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+                  className="flex min-h-11 items-center rounded-md px-3 text-foreground hover:bg-background hover:text-accent aria-[current]:font-semibold aria-[current]:text-accent aria-[current]:underline aria-[current]:underline-offset-4"
                 >
                   {label}
                 </Link>

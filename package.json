@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "preview:build": "node scripts/local-preview.mjs build",
+    "preview:serve": "node scripts/local-preview.mjs serve",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint"
   },
@@ -21,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
+    "marked": "18.4.0",
     "postcss": "^8.5.34",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

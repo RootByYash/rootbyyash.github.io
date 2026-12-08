@@ -1,21 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { ShowcaseImage } from "@/content/projects";
-
-export function safeExternalHref(value: string | undefined) {
-  if (!value || !/^https:\/\/[^/]/i.test(value) || /[\s\\\p{Cc}]/u.test(value)) {
-    return undefined;
-  }
-
-  try {
-    const url = new URL(value);
-    if (url.protocol === "https:" && url.hostname && !url.username && !url.password) {
-      return url.href;
-    }
-  } catch {
-    return undefined;
-  }
-}
+import { safeExternalHref } from "@/lib/external-url";
 
 export default function ShowcaseCard({
   title,

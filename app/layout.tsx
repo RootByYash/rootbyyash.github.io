@@ -6,6 +6,7 @@ const siteName = "RootByYash";
 const title = "RootByYash | Cybersecurity Portfolio";
 const description =
   "Personal cybersecurity portfolio of Yash Pagar, a Computer Engineering student exploring ethical hacking, penetration testing and security research.";
+const localPreview = process.env.ROOTBYYASH_LOCAL_PREVIEW === "1";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rootbyyash.github.io"),
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Yash Pagar" }],
   title,
   description,
+  ...(localPreview && { robots: { index: false, follow: false } }),
   openGraph: { siteName, title, description, type: "website" },
 };
 
@@ -21,6 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body className="flex min-h-dvh flex-col">
         <Header />
+        {localPreview && (
+          <p className="border-b border-border bg-surface px-4 py-2 text-center text-sm font-medium text-warning">
+            Local preview · Fictional demonstration content
+          </p>
+        )}
         <main
           id="main-content"
           tabIndex={-1}

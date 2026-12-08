@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const project = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const local = resolve(project, ".local-preview");
 const fixtures = resolve(local, "fixtures");
-const site = resolve(local, "site");
+const previewSite = resolve(local, "site");
 const lock = resolve(local, "build-lock");
 const port = 4174;
 
@@ -35,6 +35,7 @@ function assertNoSymlinks(path) {
 }
 
 function build() {
+  const site = previewSite;
   if (!existsSync(fixtures)) throw new Error("Add local fixtures under .local-preview/fixtures first.");
   assertNoSymlinks(fixtures);
   mkdirSync(lock);
@@ -87,8 +88,8 @@ const contentTypes = new Map([
   [".webp", "image/webp"], [".avif", "image/avif"], [".gif", "image/gif"],
 ]);
 
-function serve() {
-  if (!existsSync(resolve(site, "index.html"))) throw new Error("Run npm run preview:build first.");
+function serve(site, listenPort, preview) {
+  if (!existsSync(resolve(site, "index.html"))) throw new Error("Build the requested export before serving it.");
   const server = createServer((request, response) => {
     if (request.method !== "GET" && request.method !== "HEAD") {
       response.writeHead(405, { Allow: "GET, HEAD" }).end();
@@ -124,20 +125,21 @@ function serve() {
       "Content-Type": contentTypes.get(extname(file)) ?? "application/octet-stream",
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
-      "X-Robots-Tag": "noindex, nofollow",
+      ...(preview && { "X-Robots-Tag": "noindex, nofollow" }),
     });
     if (stream) stream.on("error", () => response.destroy()).pipe(response);
     else response.end();
   });
-  server.listen(port, "127.0.0.1", () => console.log(`Local preview: http://127.0.0.1:${port}/`));
+  server.listen(listenPort, "127.0.0.1", () => console.log(`${preview ? "Local preview" : "Production-format preview"}: http://127.0.0.1:${listenPort}/`));
 }
 
 try {
   if (process.env.CI || process.env.GITHUB_ACTIONS) throw new Error("Local preview is disabled in CI.");
   if (existsSync(local) && realpathSync(local) !== local) throw new Error(".local-preview cannot be a symlink.");
   if (process.argv[2] === "build") build();
-  else if (process.argv[2] === "serve") serve();
-  else throw new Error("Use npm run preview:build or npm run preview:serve.");
+  else if (process.argv[2] === "serve") serve(previewSite, port, true);
+  else if (process.argv[2] === "serve-export") serve(resolve(project, "out"), 4173, false);
+  else throw new Error("Use preview:build, preview:serve, or node scripts/local-preview.mjs serve-export.");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

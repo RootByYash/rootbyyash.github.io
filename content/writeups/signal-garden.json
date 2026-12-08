@@ -1,0 +1,14 @@
+{
+  "slug": "signal-garden",
+  "date": "2026-12-08",
+  "draft": false,
+  "title": "Signal Garden",
+  "description": "An offline practice exercise that checks how a dashboard formats synthetic event labels.",
+  "platform": "Self-contained practice",
+  "difficulty": "Easy",
+  "category": "Data Presentation",
+  "tags": [
+    "Logging",
+    "Formatting"
+  ]
+}

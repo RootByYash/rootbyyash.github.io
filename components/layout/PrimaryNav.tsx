@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 type NavigationItem = {
   label: string;
-  href?: `/${string}`;
+  href: `/${string}`;
 };
 
 const navigationItems: NavigationItem[] = [
@@ -14,7 +14,7 @@ const navigationItems: NavigationItem[] = [
   { label: "About", href: "/about/" },
   { label: "Projects", href: "/projects/" },
   { label: "Writeups", href: "/writeups/" },
-  { label: "Journal" },
+  { label: "Journal", href: "/journal/" },
 ];
 
 export default function PrimaryNav() {
@@ -83,28 +83,21 @@ export default function PrimaryNav() {
         >
           {navigationItems.map(({ label, href }) => (
             <li key={label}>
-              {href ? (
-                <Link
-                  href={href}
-                  prefetch={href === "/" ? undefined : false}
-                  aria-current={pathname === (href.replace(/\/$/, "") || "/")
-                    ? "page"
-                    : href === "/writeups/" && pathname.startsWith("/writeups/") ? "location" : undefined}
-                  onClick={() => setOpenPath(null)}
-                  onNavigate={() => {
-                    if (!isOpen) return;
-                    document.getElementById("main-content")?.focus();
-                  }}
-                  className="flex min-h-11 items-center rounded-md px-3 text-foreground hover:bg-background hover:text-accent aria-[current]:font-semibold aria-[current]:text-accent aria-[current]:underline aria-[current]:underline-offset-4"
-                >
-                  {label}
-                </Link>
-              ) : (
-                <span className="flex min-h-11 flex-wrap items-center gap-x-2 rounded-md px-3 text-muted md:flex-col md:justify-center md:leading-tight">
-                  {label}
-                  <span className="text-xs">Coming soon</span>
-                </span>
-              )}
+              <Link
+                href={href}
+                prefetch={href === "/" ? undefined : false}
+                aria-current={pathname === (href.replace(/\/$/, "") || "/")
+                  ? "page"
+                  : href !== "/" && pathname.startsWith(href) ? "location" : undefined}
+                onClick={() => setOpenPath(null)}
+                onNavigate={() => {
+                  if (!isOpen) return;
+                  document.getElementById("main-content")?.focus();
+                }}
+                className="flex min-h-11 items-center rounded-md px-3 text-foreground hover:bg-background hover:text-accent aria-[current]:font-semibold aria-[current]:text-accent aria-[current]:underline aria-[current]:underline-offset-4"
+              >
+                {label}
+              </Link>
             </li>
           ))}
         </ul>

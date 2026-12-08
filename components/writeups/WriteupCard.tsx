@@ -1,14 +1,14 @@
 import Link from "next/link";
-import type { WriteupSummary } from "@/content/writeup-types";
+import type { ArticleSection, ArticleSummary } from "@/content/writeup-types";
 import WriteupImage from "./WriteupImage";
 
-export default function WriteupCard({ article }: { article: WriteupSummary }) {
+export default function ArticleCard({ article, section = "writeups", detail }: { article: ArticleSummary; section?: ArticleSection; detail: string }) {
   return (
     <li className="min-w-0 rounded-panel border border-border bg-surface p-5 wrap-anywhere">
       {article.cover && <WriteupImage image={article.cover} />}
-      <p className="font-mono text-xs text-muted">{article.platform} · {article.difficulty} · {article.category}</p>
+      <p className="font-mono text-xs text-muted">{detail}</p>
       <h2 className="mt-2 text-xl font-semibold">
-        <Link href={`/writeups/${article.slug}/`} prefetch={false} className="rounded-sm text-accent underline underline-offset-4">
+        <Link href={`/${section}/${article.slug}/`} prefetch={false} className="rounded-sm text-accent underline underline-offset-4">
           {article.title}
         </Link>
       </h2>

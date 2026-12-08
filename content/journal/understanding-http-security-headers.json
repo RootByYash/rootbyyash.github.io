@@ -1,0 +1,13 @@
+{
+  "slug": "understanding-http-security-headers",
+  "date": "2026-12-08",
+  "draft": false,
+  "title": "Understanding HTTP Security Headers",
+  "description": "A practical guide to what common HTTP response headers tell browsers to enforce.",
+  "category": "Web Security",
+  "tags": [
+    "HTTP",
+    "Browser security",
+    "Headers"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "understanding-linux-file-permissions",
+  "date": "2026-12-08",
+  "draft": false,
+  "title": "Understanding Linux File Permissions",
+  "description": "Read symbolic and numeric modes and understand what directory permissions allow.",
+  "category": "Linux",
+  "tags": [
+    "Linux",
+    "Permissions",
+    "Access control"
+  ]
+}

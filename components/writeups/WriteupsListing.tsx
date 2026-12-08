@@ -36,7 +36,7 @@ export default function WriteupsListing() {
         <WriteupFilter entries={articles.map((article) => ({
           slug: article.slug, title: article.title, description: article.description,
           tags: article.tags, platform: article.platform, difficulty: article.difficulty,
-          category: article.category, card: <WriteupCard article={article} />,
+          category: article.category, card: <WriteupCard article={article} detail={[article.platform, article.difficulty, article.category].join(" · ")} />,
         }))} />
       ) : (
         <p className="rounded-panel border border-border bg-surface p-5 text-muted sm:p-6">

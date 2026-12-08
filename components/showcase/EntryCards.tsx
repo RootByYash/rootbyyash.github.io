@@ -37,6 +37,15 @@ export function ProjectCard({ project }: { project: Project }) {
 }
 
 export function CertificationCard({ certification }: { certification: Certification }) {
+  if ("layout" in certification && typeof certification.layout === "string") {
+    return (
+      <ShowcaseCard title={certification.title} detail="Sample certificate layout">
+        <p>{certification.layout}</p>
+      </ShowcaseCard>
+    );
+  }
+
+  if (!("issuer" in certification)) return null;
   return (
     <ShowcaseCard
       title={certification.title}

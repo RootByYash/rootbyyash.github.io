@@ -26,7 +26,7 @@ npm run typecheck
 npm run build
 ```
 
-The production build generates Home, About, Projects, Writeups, and the branded 404. Each approved write-up also gets its own static HTML page. GitHub Actions publishes `out/` to GitHub Pages.
+The production build generates Home, About, Projects, Writeups, Journal, and the branded 404. Each publishable write-up and journal entry gets its own static HTML page. GitHub Actions publishes `out/` to GitHub Pages.
 
 ## Update portfolio content
 
@@ -36,7 +36,7 @@ Edit the titles and descriptions in `content/skills.ts` to update the technical-
 
 ### Update the Projects showcase
 
-The field names below describe the content schema. Add only verified entries approved for public release.
+The field names below describe the content schema. Showcase verified entries or clearly identified concepts, certificate layouts and learning goals. Review all public entries before deployment.
 
 | File | Required fields | Optional fields |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Optional links must be absolute HTTPS URLs without embedded credentials. Cards o
 
 ### Static-export prefetch workaround
 
-About, Projects, and Writeups links use `prefetch={false}` where they target static exports that could otherwise request a missing route segment. Direct visits and link navigation still work. Revisit the workaround in RB-012 and verify background requests against the production export before re-enabling prefetch.
+About, Projects, Writeups, and Journal links use `prefetch={false}` where they target static exports that could otherwise request a missing route segment. Direct visits and link navigation still work. Revisit the workaround in RB-012 and verify background requests against the production export before re-enabling prefetch.
 
 ## Publish a write-up
 
@@ -117,7 +117,7 @@ For each new route, run these checks at 320px, 390px, and 767px. Confirm desktop
 
 ### Local demonstration content
 
-The normal site builds with `npm run build` and exports to `out/`. Keep its content collections empty until verified entries are approved.
+The normal site builds with `npm run build` and exports to `out/`. Use the normal export to review proposed public content before owner approval.
 
 To review fictional entries locally, run:
 
@@ -128,7 +128,7 @@ npm run preview:serve
 
 Open `http://127.0.0.1:4174/`. The preview server binds only to this computer and the site displays a **Local preview** banner. Stop the server with Ctrl+C to end the preview. For regular development, use `npm run dev`. To verify a deployable export, use `npm run build` and serve `out/` as described below.
 
-Keep local fixture files in the ignored `.local-preview/fixtures/` directory. Use `content/` inside it for replacement collections and article pairs, and `public/` inside it for mock assets. Those paths mirror the project layout. This same overlay can hold local Journal fixtures later. The preview command copies project sources and overlays the fixtures in a temporary workspace. The successful export is kept in `.local-preview/site/`. Temporary sources and assets are cleaned up after either a successful or failed build, and a failed build keeps the last successful preview.
+Keep local fixture files in the ignored `.local-preview/fixtures/` directory. Use `content/` inside it for replacement collections and article pairs, and `public/` inside it for mock assets. Those paths mirror the project layout. Journal fixtures use content/journal/ and public/journal/ inside the same overlay. The preview command copies project sources and overlays the fixtures in a temporary workspace. The successful export is kept in `.local-preview/site/`. Temporary sources and assets are cleaned up after either a successful or failed build, and a failed build keeps the last successful preview.
 
 Preview builds are blocked in CI. Normal builds and GitHub Actions read the real content and `public/` directories, so fictional entries and mock images never need to be staged there. Keep the preview directory out of Git.
 
@@ -141,3 +141,27 @@ python -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
 
 Open `http://127.0.0.1:4173/` for the homepage and `http://127.0.0.1:4173/404.html` for the exported 404 page. Visit the 404 file directly because Python's preview server has its own default response for missing paths. Use a static file server for this export. `next start` requires a Next.js production server build.
+
+## Security Journal
+
+Pair content/journal/<slug>.md with content/journal/<slug>.json. Both filenames use the same lowercase ASCII hyphenated slug. Use the following metadata shape:
+
+```json
+{
+  "slug": "article-title",
+  "title": "Article title",
+  "description": "A short summary for the listing and SEO.",
+  "category": "Networking",
+  "date": "2026-12-08",
+  "tags": ["DNS"],
+  "draft": true
+}
+```
+
+The description is the card summary. Use a real ISO calendar date and distinct tags. Optional cover and images entries use src, alt, width and height. Store approved screenshots under public/journal/<slug>/, reference them as /journal/<slug>/filename.png, and include descriptive Markdown alt text for inline images. Preview-only assets belong under .local-preview/fixtures/public/journal/. Keep unpublished images outside the tracked public tree because Next.js copies public assets whether or not an article is rendered.
+
+Use H2 and H3 headings for the contents list, fenced code blocks for examples, and a References heading for sources. Links can use generated heading anchors, root-relative site routes with trailing slashes, or absolute HTTPS URLs. Raw HTML is discarded.
+
+Draft entries are excluded from listings, metadata and static article routes. Git history and tracked files are public regardless of draft status. Keep private notes, credentials, and unapproved screenshots outside tracked files.
+
+Run npm run build to review the production-format export locally. Run node scripts/local-preview.mjs serve-export to serve it at http://127.0.0.1:4173/. Run npm run preview:build followed by npm run preview:serve for the fixture overlay at http://127.0.0.1:4174/. Both are local-only. The initial production-format samples, including project concepts, certificate layouts, learning goals, and educational write-ups and Journal articles, are proposed content. Review them before committing to any branch that deploys and obtain explicit owner approval before deployment.

@@ -1,0 +1,13 @@
+{
+  "slug": "what-happens-during-a-dns-query",
+  "date": "2026-12-08",
+  "draft": false,
+  "title": "What Happens During a DNS Query?",
+  "description": "Follow a lookup from the client cache through a recursive resolver to authoritative DNS.",
+  "category": "Networking",
+  "tags": [
+    "DNS",
+    "Resolvers",
+    "Networking"
+  ]
+}

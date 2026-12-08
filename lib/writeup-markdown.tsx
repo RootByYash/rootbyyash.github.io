@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { createElement, Fragment, type ReactNode } from "react";
 import { marked, type MarkedToken, type Token } from "marked";
 import CodeBlock from "@/components/writeups/CodeBlock";
 import WriteupImage from "@/components/writeups/WriteupImage";
 import { safeExternalHref } from "@/lib/external-url";
-import type { Writeup } from "@/lib/writeups";
+import type { Article } from "@/lib/writeups";
 
 const entities = new Map([
   ["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", '"'], ["apos", "'"], ["nbsp", "\u00a0"],
@@ -43,11 +44,11 @@ function inlineText(tokens: Token[]): string {
   }).join("");
 }
 
-export function renderWriteup(writeup: Writeup) {
-  const tokens = marked.lexer(writeup.markdown, { gfm: true });
+export function renderArticle(article: Article) {
+  const tokens = marked.lexer(article.markdown, { gfm: true });
   const headings = new Map<Token, { id: string; label: string; depth: number }>();
   const ids = new Set<string>();
-  const images = new Map([...writeup.images, ...(writeup.cover ? [writeup.cover] : [])].map((image) => [image.src, image]));
+  const images = new Map([...article.images, ...(article.cover ? [article.cover] : [])].map((image) => [image.src, image]));
 
   marked.walkTokens(tokens, (part) => {
     const token = part as MarkedToken;
@@ -61,7 +62,7 @@ export function renderWriteup(writeup: Writeup) {
       headings.set(part, { id, label: label || "Section", depth: token.depth });
     }
     if (token.type === "image" && (!images.has(token.href) || !inlineText(token.tokens).trim())) {
-      throw new Error(`content/writeups/${writeup.slug}.md: image "${token.href}" requires a validated local asset in metadata and Markdown alt text`);
+      throw new Error(`content/${article.section}/${article.slug}.md: image "${token.href}" requires a validated local asset in metadata and Markdown alt text`);
     }
   });
 
@@ -112,8 +113,12 @@ export function renderWriteup(writeup: Writeup) {
         return <span>{token.checked ? "Complete: " : "Incomplete: "}</span>;
       case "link": {
         const fragment = token.href.startsWith("#") && ids.has(token.href.slice(1)) ? token.href : undefined;
-        const href = fragment ?? safeExternalHref(token.href);
+        const safeInternal = /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*(?:#[\p{L}\p{N}-]+)?$/u.test(token.href);
+        const href = safeInternal ? token.href : safeExternalHref(token.href);
         const children = renderTokens(token.tokens, true);
+        if (fragment && !insideLink) {
+          return <Link href={fragment} prefetch={false} className="rounded-sm text-accent underline underline-offset-4">{children}</Link>;
+        }
         return href && !insideLink ? <a href={href} className="rounded-sm text-accent underline underline-offset-4">{children}</a> : children;
       }
       case "image": {

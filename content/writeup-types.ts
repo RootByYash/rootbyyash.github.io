@@ -5,15 +5,20 @@ export type WriteupImage = {
   height: number;
 };
 
-export type WriteupSummary = {
+export type ArticleSection = "writeups" | "journal";
+
+export type ArticleSummary = {
   slug: string;
   title: string;
   description: string;
-  platform: string;
-  difficulty: "Easy" | "Medium" | "Hard" | "Insane";
   category: string;
   date: string;
   tags: string[];
   readingMinutes: number;
   cover?: WriteupImage;
+};
+
+export type WriteupSummary = ArticleSummary & {
+  platform: string;
+  difficulty: "Easy" | "Medium" | "Hard" | "Insane";
 };

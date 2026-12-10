@@ -15,6 +15,7 @@ const navigationItems: NavigationItem[] = [
   { label: "Projects", href: "/projects/" },
   { label: "Writeups", href: "/writeups/" },
   { label: "Journal", href: "/journal/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export default function PrimaryNav() {

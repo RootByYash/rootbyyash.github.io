@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import { contact } from "@/content/contact";
 import "./globals.css";
 
 const siteName = "RootByYash";
@@ -9,9 +11,9 @@ const description =
 const localPreview = process.env.ROOTBYYASH_LOCAL_PREVIEW === "1";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rootbyyash.github.io"),
+  metadataBase: new URL(contact.website),
   applicationName: siteName,
-  authors: [{ name: "Yash Pagar" }],
+  authors: [{ name: contact.name }],
   title,
   description,
   ...(localPreview && { robots: { index: false, follow: false } }),
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );

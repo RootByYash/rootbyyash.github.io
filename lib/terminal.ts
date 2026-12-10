@@ -1,3 +1,4 @@
+import { contact } from "../content/contact";
 import { profile } from "../content/profile";
 import { readTerminalFile, terminalFiles, terminalFilenames } from "./terminal-files";
 
@@ -6,7 +7,7 @@ export const terminalInputLimit = 256;
 export const terminalHistoryLimit = 50;
 
 type PortfolioLink = {
-  href: "/projects/" | "/writeups/" | "/journal/";
+  href: "/projects/" | "/writeups/" | "/journal/" | "/contact/";
   label: string;
 };
 
@@ -61,8 +62,17 @@ const commands = {
     }),
   },
   contact: {
-    description: "Check contact information",
-    run: () => output("Contact information will be added later."),
+    description: "Show contact information and the contact page link",
+    run: () => ({
+      kind: "output",
+      lines: [
+        contact.name,
+        `Email: ${contact.email}`,
+        ...contact.socials.map(({ label, href }) => `${label}: ${href}`),
+        `Website: ${contact.website}`,
+      ],
+      link: { href: "/contact/", label: "View contact page" },
+    }),
   },
   ls: { description: "List virtual files", run: () => output(terminalFilenames.join("  ")) },
   pwd: { description: "Show the virtual working directory", run: () => output("/home/yash") },

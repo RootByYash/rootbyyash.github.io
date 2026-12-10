@@ -36,7 +36,38 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Treat the exported site as public. Keep secrets, credentials, and private data out of source, workflow logs, and build output. Avoid unnecessary dependencies.
 - Verify Action hashes against the upstream repository before pinning. Scope Pages publishing and identity-token permissions to the deploy job.
 
+## Resource efficiency
+
+- Inspect only files relevant to the assigned task. Avoid repeated repository-wide analysis.
+- Reuse existing components, utilities, and architecture. Avoid unnecessary dependencies and unrelated refactoring.
+- Test affected functionality. Repeat a successful check only when subsequent changes invalidate its result. Reserve comprehensive regression testing for major changes and RB-012.
+- Avoid unnecessary browser automation, screenshots, and network requests. Reuse valid build artifacts when they match the inputs and settings under review.
+- Stop and report persistent blockers after targeted diagnosis. Avoid repeating unsuccessful operations under the same conditions.
+- Keep implementation reports under 200 words unless the task needs more detail.
+
+## Development workflow
+
+- Follow the approved scope and ask for clarification only when an important requirement is genuinely ambiguous.
+- Preserve existing security, accessibility, and functionality. Keep sandbox protection enabled and respect managed restrictions.
+
 ## Validation and approvals
 
-- Run `npm run lint`, `npm run typecheck`, and `npm run build` before handing off changes. Confirm that `out/index.html` and `out/404.html` exist. For UI changes, check narrow and wide layouts, keyboard focus, and relevant reduced-motion behavior.
+- Before release, ensure `npm run lint`, `npm run typecheck`, and `npm run build` have passed for the release inputs. Reuse recorded results when relevant source files, configuration, dependencies, and build settings still match. Confirm that `out/index.html` and `out/404.html` exist. For UI changes, check narrow and wide layouts, keyboard focus, and relevant reduced-motion behavior.
 - Get explicit approval from Yash Pagar before committing, pushing, or triggering a deployment. Pushes to `main` trigger GitHub Pages deployment.
+
+## Git release workflow
+
+- Implement locally and validate with the documented checks. Share preview results and wait for explicit owner deployment approval before staging release changes, committing, or pushing.
+- Confirm the branch, expected local and remote baseline, and index state. Stage only reviewed release files by explicit path and run `git diff --cached --check`. Keep local fixtures, environment files, credentials, generated files, and temporary test artifacts outside the commit.
+- Use the approved commit message and push to the configured branch without force. Confirm that GitHub Actions builds and deploys the same commit before verifying live routes and reporting production results.
+- In managed Windows Codex sessions, a writable project can still have a read-only `.git` directory. If normal staging fails with `.git/index.lock: Permission denied`, check for an existing lock and confirm the effective permissions. Request checkout-scoped access through Codex. If the grant does not allow Git writes and managed policy blocks sandbox escalation, report the blocker and continue release work in a project session whose policy permits per-command approval. Keep the sandbox enabled and leave Git locks and ACLs intact.
+- For an owner-approved release in a managed session, request `require_escalated` for each exact Git operation: explicit-path `git add`, `git commit` with the approved message, and `git push origin main`. This worked for all three RB-009 operations. Approval is scoped to the operation and subject to the current session policy.
+- Git permission permits an approved operation. Every future release still requires explicit owner approval.
+
+## Project checkpoint
+
+- Latest deployed milestone: RB-009. RB-010 (Hidden CTF Challenge) is deferred to a future release. RB-011 (Contact and Footer) is pending owner approval. RB-012 remains pending.
+- Current production commit: `719a645e9ba6c94f51925d8db4fa21a3a2714314`.
+- Known technical debt: Revisit the static-export link prefetch workaround in RB-012. Verify production background requests before re-enabling prefetch. RB-009 live browser interaction and responsive checks remain unverified by automation.
+- Architecture: Publish the Next.js static export to GitHub Pages. Generate article routes at build time and keep Markdown processing on the build side. Keep local preview fixtures Git-ignored and separate from production output. The portfolio terminal runs a browser-side simulation with a fixed command set and virtual files.
+- Update this checkpoint when a milestone, production commit, or known technical debt changes.

@@ -66,8 +66,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project checkpoint
 
-- Latest deployed milestone: RB-009. RB-010 (Hidden CTF Challenge) is deferred to a future release. RB-011 (Contact and Footer) is pending owner approval. RB-012 remains pending.
-- Current production commit: `719a645e9ba6c94f51925d8db4fa21a3a2714314`.
-- Known technical debt: Revisit the static-export link prefetch workaround in RB-012. Verify production background requests before re-enabling prefetch. RB-009 live browser interaction and responsive checks remain unverified by automation.
+- Latest deployed milestone is RB-011 (Contact and Footer). RB-010 (Hidden CTF Challenge) is deferred. RB-012 changes are local and require separate deployment approval.
+- Current production commit is `cb53af9f4564d589c9a33a4d8ec50bdc5bdc413c`. Published routes include Home, About, Projects, Writeups, Journal, Contact and published article pages, plus the branded 404.
+- Keep the static-export prefetch workaround until matching artifact and browser traces explain the missing Writeups payload. Browser interaction, accessibility and responsive checks remain open where documented in the local RB-012 retest report.
+- Build on Node 22 as declared in `.nvmrc`, preview the export with `node scripts/local-preview.mjs serve-export`, and check robots, sitemap and protected asset references. Keep drafts and private assets outside `public/` and tracked Git history. See README for GitHub Pages response header limits.
 - Architecture: Publish the Next.js static export to GitHub Pages. Generate article routes at build time and keep Markdown processing on the build side. Keep local preview fixtures Git-ignored and separate from production output. The portfolio terminal runs a browser-side simulation with a fixed command set and virtual files.
 - Update this checkpoint when a milestone, production commit, or known technical debt changes.

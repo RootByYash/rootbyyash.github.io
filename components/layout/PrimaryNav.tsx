@@ -39,14 +39,15 @@ export default function PrimaryNav() {
       <Link
         href="/"
         onClick={() => setOpenPath(null)}
-        className="inline-flex min-h-11 items-center rounded-md font-mono font-semibold text-foreground hover:underline"
+        className="inline-flex min-h-11 min-w-0 items-center rounded-md font-mono font-semibold text-foreground hover:underline"
       >
         <span aria-hidden="true" className="mr-2 text-accent">&gt;</span>
-        RootByYash
+        <span className="min-w-0 wrap-anywhere">RootByYash</span>
         <span aria-hidden="true" className="text-accent">_</span>
       </Link>
       <nav
         aria-label="Primary"
+        className="shrink-0"
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpenPath(null);
         }}

@@ -117,7 +117,7 @@ export default function TerminalIntro() {
           </div>
         ))}
         <form
-          className="flex min-w-0 items-center gap-[1ch] text-base/6 font-semibold text-accent [font-variant-ligatures:none] sm:text-sm/6"
+          className="flex min-w-0 items-center gap-[1ch] border-b-2 border-transparent text-base/6 font-semibold text-accent [font-variant-ligatures:none] has-[:focus-visible]:border-accent sm:text-sm/6"
           onSubmit={(event) => {
             event.preventDefault();
             dispatch({ type: "execute", command: session.input, now: new Date() });

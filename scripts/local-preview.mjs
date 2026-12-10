@@ -43,11 +43,13 @@ function build() {
   try {
     workspace = mkdtempSync(resolve(local, "build-"));
     for (const path of [
-      "app", "components", "content", "lib", "public",
+      "app", "components", "content", "lib",
       "package.json", "package-lock.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs",
     ]) {
       cpSync(resolve(project, path), resolve(workspace, path), { recursive: true });
     }
+    const publicAssets = resolve(project, "public");
+    if (existsSync(publicAssets)) cpSync(publicAssets, resolve(workspace, "public"), { recursive: true });
     for (const path of ["content", "public"]) {
       const overlay = resolve(fixtures, path);
       if (existsSync(overlay)) cpSync(overlay, resolve(workspace, path), { recursive: true });
@@ -82,6 +84,7 @@ function build() {
 
 const contentTypes = new Map([
   [".html", "text/html; charset=utf-8"], [".txt", "text/plain; charset=utf-8"],
+  [".xml", "application/xml; charset=utf-8"],
   [".js", "text/javascript; charset=utf-8"], [".css", "text/css; charset=utf-8"],
   [".json", "application/json"], [".svg", "image/svg+xml"], [".ico", "image/x-icon"],
   [".png", "image/png"], [".jpg", "image/jpeg"], [".jpeg", "image/jpeg"],

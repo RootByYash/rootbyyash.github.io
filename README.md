@@ -4,7 +4,7 @@ Personal cybersecurity portfolio of Yash Pagar. [Live site](https://rootbyyash.g
 
 ## Local development
 
-Use **Node.js 22.x**, the version supported by this project and used in GitHub Actions. Check your version with `node --version`. Run `npm ci` for a fresh checkout, then start the development server.
+Use **Node.js 22.x**, the version declared in `.nvmrc` and used in GitHub Actions. Check your version with `node --version`. Run `npm ci` for a fresh checkout, then start the development server.
 
 ```sh
 npm run dev
@@ -26,7 +26,7 @@ npm run typecheck
 npm run build
 ```
 
-The production build generates Home, About, Projects, Writeups, Journal, and the branded 404. Each publishable write-up and journal entry gets its own static HTML page. GitHub Actions publishes `out/` to GitHub Pages.
+The production build generates Home, About, Projects, Writeups, Journal, Contact and the branded 404. Each publishable write-up and journal entry gets its own static HTML page. GitHub Actions publishes `out/` to GitHub Pages. Edit the approved public contact details in `content/contact.ts`.
 
 ## Update portfolio content
 
@@ -52,7 +52,17 @@ Optional links must be absolute HTTPS URLs without embedded credentials. Cards o
 
 ### Static-export prefetch workaround
 
-About, Projects, Writeups, and Journal links use `prefetch={false}` where they target static exports that could otherwise request a missing route segment. Direct visits and link navigation still work. Revisit the workaround in RB-012 and verify background requests against the production export before re-enabling prefetch.
+Non-home primary links, article links and terminal destination links retain the existing prefetch workaround where configured. An isolated RB-012 browser comparison reproduced 404s with automatic prefetch: Next.js requested flat segment filenames while the export contained nested paths. With the workaround, clicks used the route's `index.txt` successfully. The separately observed GitHub Pages response for the nested Writeups path remains unexplained. Compare the matching CI artifact and production request traces before changing prefetch or routing.
+
+### Discovery and publication checks
+
+The static sitemap lists public pages and articles from validated published collections. Preview builds emit an empty sitemap and a crawl-disallowing robots file, and retain their noindex markup. Production robots points to the canonical HTTPS sitemap. Crawling directives are advisory.
+
+The build checks `public/projects/`, `public/certificates/`, `public/writeups/` and `public/journal/` against images declared by published content. Unexpected protected files, missing references and unsafe paths fail the build. Put genuinely shared, approved assets outside those namespaces, such as under `public/shared/`. Review shared assets before every release. Never put unpublished files, private screenshots or sensitive evidence under `public/` or in tracked Git history. Everything tracked in this public repository is public even when a draft route is absent.
+
+### GitHub Pages security headers
+
+The RB-012 baseline observed HTTPS, HSTS and wildcard CORS for public content. CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy response headers were absent. The current static hosting setup does not provide project-configurable response headers. Preserve credential-free HTTPS links, allowlisted Markdown rendering and reviewed public assets. Evaluate a document-level policy only after testing Next.js scripts, inline payloads, styles and navigation. Frame protection and other response-only controls require control of the serving layer.
 
 ## Publish a write-up
 
@@ -111,7 +121,7 @@ For each new route, run these checks at 320px, 390px, and 767px. Confirm desktop
 - Open the menu on the new route and activate the brand with a click and with Enter. Home should open with the menu closed. Repeat brand activation on Home.
 - Use the mobile menu to navigate from Home to the new route and from the new route to About. Select the current destination as well. Each action should close the menu and report the correct active page.
 - Open the menu, then use Back and Forward. Check that the menu stays closed on the destination. Open it again and use Escape. Focus should return to the toggle.
-- Check keyboard focus, skip-to-content, horizontal overflow, and the browser console on both mobile and desktop.
+- Check keyboard focus, skip-to-content, horizontal overflow, and the browser console on both mobile and desktop. In the terminal, tab into the prompt and verify that its blue underline persists while selecting text and with reduced motion enabled.
 
 ## Preview the static export
 
@@ -134,13 +144,13 @@ Preview builds are blocked in CI. Normal builds and GitHub Actions read the real
 
 ### Standard static export
 
-With Python 3 installed, serve the exported files locally after a build.
+Serve the exported files locally after a build.
 
 ```sh
-python -m http.server 4173 --bind 127.0.0.1 --directory out
+node scripts/local-preview.mjs serve-export
 ```
 
-Open `http://127.0.0.1:4173/` for the homepage and `http://127.0.0.1:4173/404.html` for the exported 404 page. Visit the 404 file directly because Python's preview server has its own default response for missing paths. Use a static file server for this export. `next start` requires a Next.js production server build.
+Open `http://127.0.0.1:4173/` for the homepage and visit a missing route to check the branded HTTP 404. Check `/robots.txt` and `/sitemap.xml` here before approving a release. `next start` requires a Next.js production server build.
 
 ## Security Journal
 
